@@ -1,0 +1,4 @@
+kural.db
+.secret_key
+__pycache__/
+model/*.joblib
