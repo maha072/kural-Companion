@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kural Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ AUTH SCREEN ============ -->
+  <section id="auth" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand big">📜 <span data-i18n="appName">Kural Companion</span></div>
+      <p class="tagline" data-i18n="tagline"></p>
+
+      <div class="lang-switch auth-lang">
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="tab-register" class="tab active" data-i18n="register"></button>
+        <button type="button" id="tab-login" class="tab" data-i18n="login"></button>
+      </div>
+
+      <form id="register-form" autocomplete="off">
+        <label><span data-i18n="name"></span>
+          <input type="text" id="reg-name" required maxlength="40"></label>
+        <label><span data-i18n="email"></span>
+          <input type="email" id="reg-email" required></label>
+        <label><span data-i18n="password"></span>
+          <input type="password" id="reg-password" required minlength="6"></label>
+        <label><span data-i18n="prefLang"></span>
+          <select id="reg-lang">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+          </select></label>
+        <button type="submit" class="btn primary" data-i18n="createAccount"></button>
+      </form>
+
+      <form id="login-form" autocomplete="off" hidden>
+        <label><span data-i18n="email"></span>
+          <input type="email" id="log-email" required></label>
+        <label><span data-i18n="password"></span>
+          <input type="password" id="log-password" required></label>
+        <button type="submit" class="btn primary" data-i18n="loginBtn"></button>
+      </form>
+
+      <p id="auth-error" class="error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- ============ HOME SCREEN ============ -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">📜 <span data-i18n="appName"></span></div>
+      <div class="top-right">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+        </div>
+        <button type="button" id="logout" class="btn ghost" data-i18n="logout"></button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="left">
+        <div class="hero">
+          <h1 id="greeting"></h1>
+          <p data-i18n="howFeel"></p>
+        </div>
+
+        <div id="emotion-grid" class="emotion-grid"></div>
+
+        <article id="kural-card" class="kural-card" hidden>
+          <div class="kural-head">
+            <span id="kural-emoji" class="kural-emoji"></span>
+            <p id="kural-intro" class="kural-intro"></p>
+          </div>
+          <div class="kural-no" id="kural-no"></div>
+          <blockquote class="kural-text">
+            <span id="kural-l1"></span><br><span id="kural-l2"></span>
+          </blockquote>
+          <div class="meaning-label" data-i18n="meaningLabel"></div>
+          <p id="kural-meaning" class="meaning"></p>
+          <button type="button" id="another" class="btn secondary" data-i18n="anotherKural"></button>
+        </article>
+
+        <div class="history">
+          <h3 data-i18n="recent"></h3>
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </section>
+
+      <aside class="chat">
+        <div class="chat-head">🤖 <span data-i18n="chatTitle"></span></div>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <input type="text" id="chat-input" data-i18n-ph="chatPlaceholder" maxlength="200">
+          <button type="submit" class="btn primary" data-i18n="send"></button>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <script src="kurals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
